@@ -1,5 +1,5 @@
 from datetime import date
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from django.conf import settings
 from django.contrib.admin.views.main import ChangeList
@@ -110,6 +110,16 @@ class AdminInterfaceTemplateTagsTestCase(TestCase):
             f"{{% get_admin_interface_static '{path}' %}}"
         )
         self.assertTrue(rendered.startswith(f"{settings.STATIC_URL}{path}?v="))
+
+    def test_get_static_preserves_query_and_fragment(self):
+        path = "admin_interface/css/admin-interface.css"
+        url = f"/static/{path}"
+        version = templatetags.hash_string(templatetags.__version__)
+        with patch.object(templatetags, "static", return_value=f"{url}?theme=dark#asset"):
+            self.assertEqual(
+                templatetags.get_admin_interface_static(path),
+                f"{url}?theme=dark&v={version}#asset",
+            )
 
     @override_settings(
         STATIC_URL="https://bucket.s3.amazonaws.com/static/",
