@@ -2,6 +2,7 @@ import datetime
 import hashlib
 import re
 import warnings
+from urllib.parse import urlsplit
 
 from django import template
 from django.conf import settings
@@ -97,7 +98,9 @@ def get_admin_interface_static(path):
     url = static(path)
     if not url.startswith(("https://", "http://", "//")):
         version_hash = hash_string(__version__)
-        url = f"{url}?v={version_hash}"
+        parts = urlsplit(url)
+        query = f"{parts.query}&" if parts.query else ""
+        url = parts._replace(query=f"{query}v={version_hash}").geturl()
     return url
 
 
