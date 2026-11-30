@@ -1,6 +1,5 @@
 import datetime
 import hashlib
-import re
 import warnings
 
 from django import template
@@ -52,12 +51,14 @@ def admin_interface_language_chooser(context):
     context["LANGUAGES"] = settings.LANGUAGES
 
     full_path = request.get_full_path()
-    admin_nolang_url = re.sub(r"^\/([\w]{2})([\-\_]{1}[\w]{2,4})?\/", "/", full_path)
+    prefix, slash, rest = full_path[1:].partition("/")
+    if slash and any(prefix.lower() == code.lower() for code, _ in settings.LANGUAGES):
+        full_path = f"/{rest}"
 
     default_lang_code = settings.LANGUAGE_CODE
     current_lang_code = translation.get_language() or default_lang_code
     context["LANGUAGE_CODE"] = current_lang_code
-    context["next"] = admin_nolang_url
+    context["next"] = full_path
     return context
 
 
