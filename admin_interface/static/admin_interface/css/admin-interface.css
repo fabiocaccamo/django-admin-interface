@@ -260,13 +260,24 @@
     color: var(--admin-interface-generic-link-hover-color);
 }
 
+/* filled buttons on every django version, overriding django 5.2 icon links (fixed height, bold text, arrow icon) */
 .admin-interface .selector button.selector-chooseall,
 .admin-interface .selector button.selector-clearall {
-    /* Django 5.2 uses icon buttons; Django 6.0 uses filled buttons. */
-    --body-quiet-color: var(--admin-interface-generic-link-color);
-    --link-fg: var(--admin-interface-generic-link-hover-color);
-    --button-bg: var(--admin-interface-generic-link-color);
-    --button-hover-bg: var(--admin-interface-generic-link-hover-color);
+    height: auto;
+    padding: 8px 12px;
+    font-weight: normal;
+    line-height: normal;
+    color: var(--button-fg);
+    background: var(--admin-interface-generic-link-color);
+    border-radius: 4px;
+}
+
+.admin-interface .selector button.selector-chooseall:focus,
+.admin-interface .selector button.selector-chooseall:hover,
+.admin-interface .selector button.selector-clearall:focus,
+.admin-interface .selector button.selector-clearall:hover {
+    color: var(--button-fg);
+    background: var(--admin-interface-generic-link-hover-color);
 }
 
 /* fix #393  */
