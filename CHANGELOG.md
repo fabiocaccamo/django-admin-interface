@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+-   [css] Fix breadcrumbs theme colors on `Django 6.1`. #491 (by [@jeroenpeters1986](https://github.com/jeroenpeters1986) in #492)
+-   [js] Fix custom related modals losing popup mode on changelists. #377 (by [@Lushiyao5](https://github.com/Lushiyao5) in #499)
+-   [js] Harden related modal iframe creation and dropdown filter redirects. (#480)
+
 ## [0.32.0](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.32.0) - 2025-12-19
 -   [python] Add `Python 3.14` support.
 -   [python] Add `Django 6.0` support.
