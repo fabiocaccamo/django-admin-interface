@@ -86,6 +86,17 @@ class AdminInterfaceTemplateTagsTestCase(TestCase):
         tag_context = templatetags.admin_interface_language_chooser(context)
         self.assertEqual(tag_context["next"], "/admin/")
 
+    @override_settings(LANGUAGES=(("en", "English"), ("fil", "Filipino")))
+    def test_admin_interface_language_chooser_uses_configured_language_codes(self):
+        for path, expected in (
+            ("/hr/admin/?q=active", "/hr/admin/?q=active"),
+            ("/fil/admin/?q=active", "/admin/?q=active"),
+        ):
+            with self.subTest(path=path):
+                context = Context({"request": self.request_factory.get(path)})
+                result = templatetags.admin_interface_language_chooser(context)
+                self.assertEqual(result["next"], expected)
+
     def test_get_theme(self):
         Theme.objects.all().delete()
         context = Context({})
