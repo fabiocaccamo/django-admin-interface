@@ -7,16 +7,10 @@
                     return;
                 }
 
-                try {
-                    const url = new URL(value, window.location.href);
-                    if (
-                        (url.protocol === 'http:' || url.protocol === 'https:') &&
-                        url.origin === window.location.origin
-                    ) {
-                        window.location = url.href;
-                    }
-                } catch (error) {
-                    // Ignore invalid URLs.
+                // follow only same-origin urls, javascript: and external urls have a different origin
+                const url = new URL(value, window.location.href);
+                if (url.origin === window.location.origin) {
+                    window.location = url.href;
                 }
             });
         });
