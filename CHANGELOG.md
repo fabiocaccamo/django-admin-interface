@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 -   [css] Fix breadcrumbs theme colors on `Django 6.1`. #491 (by [@jeroenpeters1986](https://github.com/jeroenpeters1986) in #492)
 -   [js] Fix custom related modals losing popup mode on changelists. #377 (by [@Lushiyao5](https://github.com/Lushiyao5) in #499)
+-   [css] Fix date/time picker popups width. #469 (by [@izilic333](https://github.com/izilic333) in #485)
 -   [js] Harden related modal iframe creation and dropdown filter redirects. (#480)
 -   [python] Fix language chooser stripping path segments that are not configured languages, and keeping 3-letter language prefixes. (by [@Lushiyao5](https://github.com/Lushiyao5) in #503)
 -   [python] Fix date hierarchy removal link clearing other filters with the same field name prefix. (by [@Lushiyao5](https://github.com/Lushiyao5) in #501)
