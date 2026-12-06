@@ -4,15 +4,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
--   [css] Fix breadcrumbs theme colors on `Django 6.1`. #491 (by [@jeroenpeters1986](https://github.com/jeroenpeters1986) in #492)
--   [js] Fix custom related modals losing popup mode on changelists. #377 (by [@Lushiyao5](https://github.com/Lushiyao5) in #499)
--   [css] Fix date/time picker popups width. #469 (by [@izilic333](https://github.com/izilic333) in #485)
--   [js] Harden related modal iframe creation and dropdown filter redirects. (#480)
+## [0.33.0](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.33.0) - 2026-12-06
+-   [python] Add `Python 3.15` support.
+-   [python] Add `Django 6.1` support.
+-   [python] Drop `Python 3.10` support.
+-   [python] Drop `Django < 4.2` support. (#481)
+-   [python] Make `python-slugify` optional, fall back to Django's built-in `slugify`. (#478)
+-   [python] Fix irreversible `RunPython` operation in `0020` migration. (by [@cliffordgama](https://github.com/cliffordgama) in #475)
 -   [python] Fix language chooser stripping path segments that are not configured languages, and keeping 3-letter language prefixes. (by [@Lushiyao5](https://github.com/Lushiyao5) in #503)
 -   [python] Fix date hierarchy removal link clearing other filters with the same field name prefix. (by [@Lushiyao5](https://github.com/Lushiyao5) in #501)
+-   [python] Add `requires-python` to `pyproject.toml` and set minimum `setuptools` version in `[build-system]`.
+-   [css] Fix breadcrumbs theme colors on `Django 6.1`. #491 (by [@jeroenpeters1986](https://github.com/jeroenpeters1986) in #492)
+-   [css] Fix selector buttons and changelist pagination styles on `Django 5.2`. #471 (by [@Lushiyao5](https://github.com/Lushiyao5) in #498)
+-   [css] Fix date/time picker popups width. #469 (by [@izilic333](https://github.com/izilic333) in #485)
+-   [js] Fix custom related modals losing popup mode on changelists. #377 (by [@Lushiyao5](https://github.com/Lushiyao5) in #499)
+-   [js] Harden related modal iframe creation and dropdown filter redirects. (#480)
 -   [docs] Document how to show validation errors in related modals. #257 (by [@Lushiyao5](https://github.com/Lushiyao5) in #500)
+-   [ci] Add migrations forward and backward tests. (#477)
+-   [ci] Add "OpenSSF Scorecard" workflow, pin actions to commit SHAs and restrict workflows permissions. (#479)
 -   [ci] Bump actions.
+-   [ci] Bump `pre-commit` hooks.
+-   [ci] Bump test requirements.
 
 ## [0.32.0](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.32.0) - 2025-12-19
 -   [python] Add `Python 3.14` support.
