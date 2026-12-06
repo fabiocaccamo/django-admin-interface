@@ -61,17 +61,16 @@ if (typeof(django) !== 'undefined' && typeof(django.jQuery) !== 'undefined') {
                 // it will be available as window.name in the loaded iframe
                 const iframeName = linkEl.attr('id');
                 let iframeSrc = href;
+                let popupValue = '1';
 
                 if (e.data.lookup !== true) {
                     // browsers stop loading nested iframes having the same src url
-                    // create a random parameter and append it to the src url to prevent it
-                    // this workaround doesn't work with related lookup url
-                    const iframeSrcRandom = String(Math.round(Math.random() * 999999));
-                    iframeSrc = updateURLParameter(iframeSrc, '_modal', iframeSrcRandom);
+                    // vary the allowed _popup parameter instead of adding an unknown filter,
+                    // always 6 digits so it never equals '1' and its links are not opened as modals
+                    popupValue = String(100000 + Math.floor(Math.random() * 900000));
                 }
 
-                // fix for django 1.7 TODO remove
-                iframeSrc = updateURLParameter(iframeSrc, '_popup', '1');
+                iframeSrc = updateURLParameter(iframeSrc, '_popup', popupValue);
 
                 // build the iframe using DOM API to avoid XSS via string concatenation
                 const iframeEl = $('<iframe>').attr({
@@ -145,8 +144,17 @@ if (typeof(django) !== 'undefined' && typeof(django.jQuery) !== 'undefined') {
             // show_change_link=True support
             presentRelatedObjectModalOnClickOn('a.inlinechangelink');
 
-            // any link with _popup=1 parameter support excluding pagination, date hierarchy, filters and search links (see #420)
-            presentRelatedObjectModalOnClickOn('a[href*="_popup=1"]:not(.paginator a, .toplinks a, #changelist-filter-extra-actions a, #changelist-search a)');
+            // any link with _popup=1 parameter support excluding pagination, date hierarchy, filters and search links (see #420),
+            // the exact value is matched to skip links that preserve the random _popup value of a modal changelist
+            const popupLinkExclusions = ':not(.paginator a, .toplinks a, #changelist-filter-extra-actions a, #changelist-search a)';
+            const popupLinkSelector = [
+                'a[href*="_popup=1&"]',
+                'a[href*="_popup=1#"]',
+                'a[href$="_popup=1"]',
+            ].map(function(selector) {
+                return selector + popupLinkExclusions;
+            }).join(', ');
+            presentRelatedObjectModalOnClickOn(popupLinkSelector);
 
             // django-streamfield support
             // https://github.com/raagin/django-streamfield/
