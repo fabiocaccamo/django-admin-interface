@@ -269,17 +269,24 @@
     color: var(--admin-interface-generic-link-hover-color);
 }
 
+/* filled buttons on every django version, overriding django 5.2 icon links (fixed height, bold text, arrow icon) */
 .admin-interface .selector button.selector-chooseall,
 .admin-interface .selector button.selector-clearall {
-    background-color: var(--admin-interface-generic-link-color);
+    height: auto;
     padding: 8px 12px;
+    font-weight: normal;
+    line-height: normal;
+    color: var(--button-fg);
+    background: var(--admin-interface-generic-link-color);
+    border-radius: 4px;
 }
 
 .admin-interface .selector button.selector-chooseall:focus,
 .admin-interface .selector button.selector-chooseall:hover,
 .admin-interface .selector button.selector-clearall:focus,
 .admin-interface .selector button.selector-clearall:hover {
-    background-color: var(--admin-interface-generic-link-hover-color);
+    color: var(--button-fg);
+    background: var(--admin-interface-generic-link-hover-color);
 }
 
 /* fix #393  */
@@ -370,41 +377,41 @@
     color: var(--admin-interface-delete-button-text-color);
 }
 
-.admin-interface #changelist .changelist-footer .paginator a,
-.admin-interface #changelist .changelist-footer .paginator a:link,
-.admin-interface #changelist .changelist-footer .paginator a:visited,
-.admin-interface #changelist .changelist-footer .paginator a[aria-current="page"],
-.admin-interface #changelist .changelist-footer .paginator .this-page {
+.admin-interface #changelist .paginator a,
+.admin-interface #changelist .paginator a:link,
+.admin-interface #changelist .paginator a:visited,
+.admin-interface #changelist .paginator a[aria-current="page"],
+.admin-interface #changelist .paginator .this-page {
     border-radius: var(--admin-interface-module-border-radius);
 }
 
-.admin-interface #changelist .changelist-footer .paginator a,
-.admin-interface #changelist .changelist-footer .paginator a:link,
-.admin-interface #changelist .changelist-footer .paginator a:visited {
+.admin-interface #changelist .paginator a,
+.admin-interface #changelist .paginator a:link,
+.admin-interface #changelist .paginator a:visited {
     background-color: #FFFFFF;
     color: var(--admin-interface-generic-link-color);
 }
 
-.admin-interface #changelist .changelist-footer .paginator a:hover,
-.admin-interface #changelist .changelist-footer .paginator a:active {
+.admin-interface #changelist .paginator a:hover,
+.admin-interface #changelist .paginator a:active {
     background-color: #F8F8F8;
     color: var(--admin-interface-generic-link-hover-color);
 }
 
-.admin-interface #changelist .changelist-footer .paginator a[aria-current="page"],
-.admin-interface #changelist .changelist-footer .paginator .this-page {
+.admin-interface #changelist .paginator a[aria-current="page"],
+.admin-interface #changelist .paginator .this-page {
     background-color: var(--admin-interface-module-background-color);
     color: var(--admin-interface-module-link-color);
 }
 
-.admin-interface #changelist .changelist-footer .paginator a.showall,
-.admin-interface #changelist .changelist-footer .paginator a.showall:link,
-.admin-interface #changelist .changelist-footer .paginator a.showall:visited {
+.admin-interface #changelist .paginator a.showall,
+.admin-interface #changelist .paginator a.showall:link,
+.admin-interface #changelist .paginator a.showall:visited {
     color: var(--admin-interface-generic-link-color);
 }
 
-.admin-interface #changelist .changelist-footer .paginator a.showall:hover,
-.admin-interface #changelist .changelist-footer .paginator a.showall:active {
+.admin-interface #changelist .paginator a.showall:hover,
+.admin-interface #changelist .paginator a.showall:active {
     color: var(--admin-interface-generic-link-hover-color);
 }
 
