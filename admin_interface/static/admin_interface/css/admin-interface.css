@@ -218,6 +218,10 @@
     color: var(--admin-interface-module-link-hover-color);
 }
 
+.admin-interface ol.breadcrumbs li a[aria-current="page"] {
+    color: var(--admin-interface-module-text-color);
+}
+
 .admin-interface fieldset.collapse a.collapse-toggle,
 .admin-interface fieldset.collapse.collapsed a.collapse-toggle,
 .admin-interface .inline-group .inline-related fieldset.module a.collapse-toggle,
