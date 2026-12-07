@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.33.1](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.33.1) - 2026-12-07
+-   [css] Fix date and datetime widgets style.
+-   [css] Fix related-lookup and boolean fields style.
+-   [css] Fix actions submit button style.
+
 ## [0.33.0](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.33.0) - 2026-12-06
 -   [python] Add `Python 3.15` support.
 -   [python] Add `Django 6.1` support.
