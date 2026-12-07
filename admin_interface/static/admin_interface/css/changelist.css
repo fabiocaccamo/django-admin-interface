@@ -1,3 +1,8 @@
+.admin-interface #changelist .actions .button {
+    background-color: initial;
+    color: var(--body-fg);
+}
+
 @media (min-width: 1024px) {
     .admin-interface #changelist .actions .button,
     .admin-interface #changelist .actions .action-counter {
