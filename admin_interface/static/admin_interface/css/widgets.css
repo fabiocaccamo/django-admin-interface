@@ -112,6 +112,40 @@
 */
 /* end fix */
 
+/* improve date and datetime widgets  */
+.admin-interface .date span,
+.admin-interface .datetime span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.admin-interface .datetimeshortcuts a[role="button"] {
+    margin: 0 0.25em;
+}
+
+.admin-interface .datetimeshortcuts button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75em;
+    height: 1.75em;
+}
+
+.admin-interface .datetimeshortcuts button .clock-icon,
+.admin-interface .datetimeshortcuts button .date-icon {
+    --icon-size: 16px;
+    background-size: var(--icon-size) auto;
+    height: var(--icon-size);
+    width: var(--icon-size);
+    margin: 0;
+}
+
+.admin-interface .datetimeshortcuts button:hover .clock-icon,
+.admin-interface .datetimeshortcuts button:hover .date-icon {
+    background-position: 0 calc(var(--icon-size) * -1);
+}
+/* end fix */
+
 /* improve responsive selector */
 
 /* fix [stacked, not-stacked] equalize horizontal and vertical select padding for selector */
