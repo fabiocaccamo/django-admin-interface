@@ -12,31 +12,6 @@
 }
 /* end-fix */
 
-/* fix flex container for boolean fields */
-.admin-interface .flex-container.checkbox-row {
-    align-items: center;
-}
-.admin-interface .flex-container.checkbox-row label.vCheckboxLabel {
-    margin-top: 0 !important;
-    padding-left: 5px !important;
-    padding-bottom: 0;
-}
-/* end-fix */
-
-/* fix flex container for related-lookup (raw_id_fields) */
-.admin-interface .flex-container:has(.vForeignKeyRawIdAdminField) {
-    align-items: center;
-}
-
-.admin-interface .flex-container:has(.vForeignKeyRawIdAdminField) .related-lookup {
-    margin-left: 12px;
-}
-
-.admin-interface .flex-container:has(.vForeignKeyRawIdAdminField) .related-lookup + * {
-    margin-left: 8px;
-}
-/* end-fix */
-
 /* fix flex container input fields height inheritance */
 .admin-interface .flex-container label + input[type="text"],
 .admin-interface .flex-container label + input[type="password"],
