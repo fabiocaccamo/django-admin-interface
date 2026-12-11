@@ -118,7 +118,7 @@ You can add **theme support to existing third-party libraries** using the follow
 - `--admin-interface-header-background-color`
 - `--admin-interface-header-text-color`
 - `--admin-interface-header-link-color`
-- `--admin-interface-header-link_hover-color`
+- `--admin-interface-header-link-hover-color`
 - `--admin-interface-title-color`
 - `--admin-interface-env-color`
 
