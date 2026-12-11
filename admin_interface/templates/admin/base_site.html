@@ -136,6 +136,12 @@
 {{ block.super }}
 {% endblock extrahead %}
 
+{% block nav-sidebar %}
+{{ block.super }}
+{# parser-blocking on purpose: it runs before the content below is parsed and painted #}
+<script src="{% get_admin_interface_static 'admin_interface/nav-sidebar/nav-sidebar.js' %}"></script>
+{% endblock nav-sidebar %}
+
 {% block bodyclass %}
 {% get_admin_interface_theme as theme %}
 admin-interface

@@ -38,3 +38,11 @@ class AdminInterfaceTemplatesTestCase(TestCase):
         self.__set_list_filter_dropdown(False)
         response = self.client.get(self.changelist_url)
         self.assertNotContains(response, "dropdown-filter.js")
+
+    def test_nav_sidebar_script_runs_before_the_content(self):
+        # django applies the stored sidebar state in a deferred script,
+        # after the content has been painted: the changelist shifts
+        html = self.client.get(self.changelist_url).content.decode()
+        script_index = html.index("admin_interface/nav-sidebar/nav-sidebar.js")
+        self.assertLess(html.index('id="nav-sidebar"'), script_index)
+        self.assertLess(script_index, html.index('id="content-start"'))
