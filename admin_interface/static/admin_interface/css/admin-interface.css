@@ -224,6 +224,27 @@
     color: var(--admin-interface-module-text-color);
 }
 
+/* align breadcrumbs and content with the header horizontal padding:
+django's responsive rules target only div.breadcrumbs (django >= 5.0 renders ol.breadcrumbs)
+and give the content a different padding than the header */
+@media (max-width: 1024px) {
+    .admin-interface div.breadcrumbs,
+    .admin-interface ol.breadcrumbs,
+    .admin-interface:not(.popup) #content {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-interface div.breadcrumbs,
+    .admin-interface ol.breadcrumbs,
+    .admin-interface:not(.popup) #content {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
 .admin-interface fieldset.collapse a.collapse-toggle,
 .admin-interface fieldset.collapse.collapsed a.collapse-toggle,
 .admin-interface .inline-group .inline-related fieldset.module a.collapse-toggle,

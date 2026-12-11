@@ -10,6 +10,14 @@
     }
 }
 
+/* django narrows the list filter to 200px below 1024px,
+but the results column keeps reserving the desktop width (240px + 30px margin) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .admin-interface #changelist .changelist-form-container:has(#changelist-filter) > div {
+        max-width: calc(100% - 230px);
+    }
+}
+
 .admin-interface #changelist-form .results {
     scrollbar-width: thin;
 }

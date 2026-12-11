@@ -52,7 +52,8 @@
     }
 }
 
-@media (min-width:1024px) {
+/* 1025px: django's responsive rules apply up to 1024px included */
+@media (min-width:1025px) {
     .admin-interface.sticky-pagination.change-list:not(.popup) #changelist .changelist-footer {
         padding-left: 40px;
         padding-right: 40px;
@@ -100,7 +101,7 @@
     }
 }
 
-@media (min-width:1024px) {
+@media (min-width:1025px) {
     .admin-interface.sticky-submit.change-form:not(.popup) .submit-row:last-of-type {
         padding-left: 40px;
         padding-right: 40px;
