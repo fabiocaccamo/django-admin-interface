@@ -1,0 +1,40 @@
+from django.contrib.auth.models import User
+from django.test import TestCase
+
+from admin_interface.models import Theme
+from admin_interface.templatetags.admin_interface_tags import (
+    get_admin_interface_static,
+)
+
+
+class AdminInterfaceTemplatesTestCase(TestCase):
+    changelist_url = "/en/admin/auth/user/"
+
+    def setUp(self):
+        user = User.objects.create_superuser(
+            username="admin", email="admin@example.com", password="password"
+        )
+        self.client.force_login(user)
+        script_url = get_admin_interface_static(
+            "admin_interface/dropdown-filter/dropdown-filter.js"
+        )
+        self.dropdown_filter_script = (
+            f'<script id="admin-interface-dropdown-filter" src="{script_url}" defer>'
+        )
+
+    def __set_list_filter_dropdown(self, value):
+        theme = Theme.objects.get_active()
+        theme.list_filter_dropdown = value
+        theme.save()
+
+    def test_dropdown_filter_script_is_loaded_once_and_deferred(self):
+        # a parser-blocking script inside each filter lets the browser
+        # paint the changelist half parsed, with the filters on the left
+        self.__set_list_filter_dropdown(True)
+        response = self.client.get(self.changelist_url)
+        self.assertContains(response, self.dropdown_filter_script, count=1)
+
+    def test_dropdown_filter_script_is_not_loaded_without_dropdown_filters(self):
+        self.__set_list_filter_dropdown(False)
+        response = self.client.get(self.changelist_url)
+        self.assertNotContains(response, "dropdown-filter.js")
