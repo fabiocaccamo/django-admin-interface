@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.33.2](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.33.2) - 2026-12-11
+-   [css] Fix object tools vertical alignment on `Django 6.1`.
+-   [css] Fix native controls (e.g. search clear button) invisible with the dark color scheme.
+-   [css] Reduce nav sidebar vertical padding.
+-   [js] Fix changelist flashing on page load: load the dropdown filter script once and deferred, and apply the nav sidebar state before the first paint.
+-   [ci] Fix test settings middleware order.
+
 ## [0.33.1](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.33.1) - 2026-12-07
 -   [css] Fix date and datetime widgets style.
 -   [css] Fix related-lookup and boolean fields style.
