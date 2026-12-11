@@ -9,6 +9,11 @@
         align-items: center;
         flex-wrap: wrap;
     }
+    /* django >= 6.1 puts titles and tools in the same flex row: no negative margin, top aligned */
+    .admin-interface .titles-and-tools .object-tools {
+        margin-top: 0;
+        align-self: flex-start;
+    }
 }
 @media (min-width:1024px) {
     .admin-interface .object-tools {
