@@ -4,7 +4,6 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     overflow-y: hidden;
-    scrollbar-width: thin;
     padding-bottom: 15px;
 }
 

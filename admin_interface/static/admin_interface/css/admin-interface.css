@@ -245,6 +245,18 @@ and give the content a different padding than the header */
     }
 }
 
+/* thin scrollbars with a transparent track on the scrollable elements */
+.admin-interface #nav-sidebar,
+.admin-interface #changelist-filter,
+.admin-interface #changelist-form .results,
+.admin-interface .inline-group[data-inline-type="tabular"],
+.admin-interface .inline-related.tabular,
+.admin-interface .tabbed-changeform-tabs,
+.admin-interface table.import-preview {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
 .admin-interface fieldset.collapse a.collapse-toggle,
 .admin-interface fieldset.collapse.collapsed a.collapse-toggle,
 .admin-interface .inline-group .inline-related fieldset.module a.collapse-toggle,
@@ -448,7 +460,6 @@ and give the content a different padding than the header */
         display: flex;
         flex-direction: column;
         overflow-y: auto;
-        scrollbar-width: thin;
         height: 100%;
         max-height: calc(100vh - 60px);
     }

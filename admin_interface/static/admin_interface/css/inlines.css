@@ -42,9 +42,6 @@
     position: sticky;
     left: 0;
 }
-.admin-interface .inline-related.tabular fieldset.module table {
-    scrollbar-width: thin;
-}
 .admin-interface .inline-related.tabular fieldset.module table tbody tr {
     position: relative;
 }
