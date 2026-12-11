@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -   [css] Fix object tools vertical alignment on `Django 6.1`.
 -   [css] Fix native controls (e.g. search clear button) invisible with the dark color scheme.
 -   [css] Reduce nav sidebar vertical padding.
+-   [css] Fix header, breadcrumbs, content and list filter alignment below 1024px.
 -   [js] Fix changelist flashing on page load: load the dropdown filter script once and deferred, and apply the nav sidebar state before the first paint.
 -   [js] Fix environment badge invisible in large favicons, size it proportionally.
 -   [js] Fix nav sidebar max height not accounting for the header and breadcrumbs.
