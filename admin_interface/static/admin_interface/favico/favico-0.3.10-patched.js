@@ -235,9 +235,10 @@
             }
 
             // begin patch
-            // draw a smaller badge without text
-            opt.w = 14;
-            opt.h = 14;
+            // draw a smaller badge without text,
+            // proportional to the icon size (14px on a 32px icon)
+            opt.w = Math.round(14 * Math.min(_w, _h) / 32);
+            opt.h = opt.w;
             opt.x = (_w - opt.w);
             opt.y = (_h - opt.h);
             // end patch
