@@ -47,6 +47,14 @@ class AdminInterfaceTemplatesTestCase(TestCase):
         self.assertLess(html.index('id="main"'), script_index)
         self.assertLess(script_index, html.index('id="toggle-nav-sidebar"'))
 
+    def test_sticky_scrollable_script_is_loaded_once_and_deferred(self):
+        # it fits the sticky sidebar and list filter once the page is parsed
+        script_url = get_admin_interface_static(
+            "admin_interface/sticky-scrollable/sticky-scrollable.js"
+        )
+        response = self.client.get(self.changelist_url)
+        self.assertContains(response, f'<script src="{script_url}" defer>', count=1)
+
     def test_nav_sidebar_is_followed_by_the_content(self):
         # the css relies on "#nav-sidebar + .content": nothing in between
         response = self.client.get(self.changelist_url)
