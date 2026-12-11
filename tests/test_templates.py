@@ -51,5 +51,7 @@ class AdminInterfaceTemplatesTestCase(TestCase):
         # the css relies on "#nav-sidebar + .content": nothing in between
         response = self.client.get(self.changelist_url)
         self.assertRegex(
-            response.content.decode(), r'</nav>\s*<main id="content-start"'
+            # django < 5.0 renders the content in a div, then in a main
+            response.content.decode(),
+            r'</nav>\s*<(div|main) id="content-start"',
         )
