@@ -40,6 +40,8 @@
         --object-tools-fg: var(--button-fg);
         --object-tools-bg: var(--close-button-bg);
         --object-tools-hover-bg: var(--close-button-hover-bg);
+        /* native controls (search clear button, scrollbars, ...) must match the light palette */
+        color-scheme: light;
     }
 }
 
