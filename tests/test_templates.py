@@ -44,5 +44,12 @@ class AdminInterfaceTemplatesTestCase(TestCase):
         # after the content has been painted: the changelist shifts
         html = self.client.get(self.changelist_url).content.decode()
         script_index = html.index("admin_interface/nav-sidebar/nav-sidebar.js")
-        self.assertLess(html.index('id="nav-sidebar"'), script_index)
-        self.assertLess(script_index, html.index('id="content-start"'))
+        self.assertLess(html.index('id="main"'), script_index)
+        self.assertLess(script_index, html.index('id="toggle-nav-sidebar"'))
+
+    def test_nav_sidebar_is_followed_by_the_content(self):
+        # the css relies on "#nav-sidebar + .content": nothing in between
+        response = self.client.get(self.changelist_url)
+        self.assertRegex(
+            response.content.decode(), r'</nav>\s*<main id="content-start"'
+        )

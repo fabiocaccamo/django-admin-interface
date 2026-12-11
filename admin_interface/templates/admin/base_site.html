@@ -137,9 +137,10 @@
 {% endblock extrahead %}
 
 {% block nav-sidebar %}
-{{ block.super }}
-{# parser-blocking on purpose: it runs before the content below is parsed and painted #}
+{# parser-blocking on purpose: it runs before the content is parsed and painted #}
+{# placed before the sidebar: the css relies on "#nav-sidebar + .content" #}
 <script src="{% get_admin_interface_static 'admin_interface/nav-sidebar/nav-sidebar.js' %}"></script>
+{{ block.super }}
 {% endblock nav-sidebar %}
 
 {% block bodyclass %}
