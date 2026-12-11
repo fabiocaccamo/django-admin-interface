@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -   [css] Fix native controls (e.g. search clear button) invisible with the dark color scheme.
 -   [css] Reduce nav sidebar vertical padding.
 -   [js] Fix changelist flashing on page load: load the dropdown filter script once and deferred, and apply the nav sidebar state before the first paint.
+-   [js] Fix environment badge invisible in large favicons, size it proportionally.
+-   [js] Fix nav sidebar max height not accounting for the header and breadcrumbs.
 -   [ci] Fix test settings middleware order.
 
 ## [0.33.1](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.33.1) - 2026-12-07
