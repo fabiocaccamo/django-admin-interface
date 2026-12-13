@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.33.3](https://github.com/fabiocaccamo/django-admin-interface/releases/tag/0.33.3) - 2026-12-13
 -   [css] Fix dark theme applied in related modals with the dark theme toggle on Firefox, force the light theme regardless of the system color scheme.
 -   [css] Fix messages dark colors and icons with the dark color scheme on `Django 6.1`.
 
