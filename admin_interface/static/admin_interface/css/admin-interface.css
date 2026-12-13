@@ -1,48 +1,56 @@
-@media (prefers-color-scheme: dark) {
-    :root .admin-interface {
-        --primary: #79aec8;
-        --secondary: #417690;
-        --accent: #f5dd5d;
-        --primary-fg: #fff;
-        --body-fg: #333;
-        --body-bg: #fff;
-        --body-medium-color: #444;
-        --body-quiet-color: #666;
-        --body-loud-color: #000;
-        --header-color: #ffc;
-        --header-branding-color: var(--accent);
-        --header-bg: var(--secondary);
-        --header-link-color: var(--primary-fg);
-        --breadcrumbs-fg: #c4dce8;
-        --breadcrumbs-link-fg: var(--body-bg);
-        --breadcrumbs-bg: var(--primary);
-        --link-fg: #447e9b;
-        --link-hover-color: #036;
-        --link-selected-fg: #5b80b2;
-        --hairline-color: #e8e8e8;
-        --border-color: #ccc;
-        --error-fg: #ba2121;
-        --message-success-bg: #dfd;
-        --message-warning-bg: #ffc;
-        --message-error-bg: #ffefef;
-        --darkened-bg: #f8f8f8;
-        --selected-bg: #e4e4e4;
-        --selected-row: #ffc;
-        --button-fg: #fff;
-        --button-bg: var(--primary);
-        --button-hover-bg: #609ab6;
-        --default-button-bg: var(--secondary);
-        --default-button-hover-bg: #205067;
-        --close-button-bg: #888;
-        --close-button-hover-bg: #747474;
-        --delete-button-bg: #ba2121;
-        --delete-button-hover-bg: #a41515;
-        --object-tools-fg: var(--button-fg);
-        --object-tools-bg: var(--close-button-bg);
-        --object-tools-hover-bg: var(--close-button-hover-bg);
-        /* native controls (search clear button, scrollbars, ...) must match the light palette */
-        color-scheme: light;
-    }
+/* the light theme is forced: the dark one applies with the dark system color scheme
+and with the theme toggle set to dark, also inside related modals iframes where
+the system color scheme can be evaluated as light */
+:root .admin-interface {
+    --primary: #79aec8;
+    --secondary: #417690;
+    --accent: #f5dd5d;
+    --primary-fg: #fff;
+    --body-fg: #333;
+    --body-bg: #fff;
+    --body-medium-color: #444;
+    --body-quiet-color: #666;
+    --body-loud-color: #000;
+    --header-color: #ffc;
+    --header-branding-color: var(--accent);
+    --header-bg: var(--secondary);
+    --header-link-color: var(--primary-fg);
+    --breadcrumbs-fg: #c4dce8;
+    --breadcrumbs-link-fg: var(--body-bg);
+    --breadcrumbs-bg: var(--primary);
+    --link-fg: #447e9b;
+    --link-hover-color: #036;
+    --link-selected-fg: #5b80b2;
+    --hairline-color: #e8e8e8;
+    --border-color: #ccc;
+    --error-fg: #ba2121;
+    --message-debug-bg: #efefef;
+    --message-debug-icon: url(../../admin/img/icon-debug.svg);
+    --message-info-bg: #ccefff;
+    --message-info-icon: url(../../admin/img/icon-info.svg);
+    --message-success-bg: #dfd;
+    --message-success-icon: url(../../admin/img/icon-yes.svg);
+    --message-warning-bg: #ffc;
+    --message-warning-icon: url(../../admin/img/icon-alert.svg);
+    --message-error-bg: #ffefef;
+    --message-error-icon: url(../../admin/img/icon-no.svg);
+    --darkened-bg: #f8f8f8;
+    --selected-bg: #e4e4e4;
+    --selected-row: #ffc;
+    --button-fg: #fff;
+    --button-bg: var(--primary);
+    --button-hover-bg: #609ab6;
+    --default-button-bg: var(--secondary);
+    --default-button-hover-bg: #205067;
+    --close-button-bg: #888;
+    --close-button-hover-bg: #747474;
+    --delete-button-bg: #ba2121;
+    --delete-button-hover-bg: #a41515;
+    --object-tools-fg: var(--button-fg);
+    --object-tools-bg: var(--close-button-bg);
+    --object-tools-hover-bg: var(--close-button-hover-bg);
+    /* native controls (search clear button, scrollbars, ...) must match the light palette */
+    color-scheme: light;
 }
 
 .admin-interface {
