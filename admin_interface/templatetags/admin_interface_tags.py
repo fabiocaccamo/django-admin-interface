@@ -41,7 +41,7 @@ def admin_interface_language_chooser(context):
     except NoReverseMatch:
         warnings.warn(
             "Language chooser requires Django's `set_language` view: "
-            "`urlpatterns += [url(r'^i18n/', include('django.conf.urls.i18n'))]`.",
+            "`urlpatterns += [path('i18n/', include('django.conf.urls.i18n'))]`.",
             stacklevel=1,
         )
         return None
