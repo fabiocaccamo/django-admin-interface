@@ -173,6 +173,11 @@
     color: inherit;
 }
 
+/* fix headerless fieldset checkbox and label on the same line on django < 6.1 */
+.admin-interface .aligned .checkbox-row div.checkbox {
+    display: flex;
+}
+
 @media (max-width: 767px) {
     /* fixed responsive widgets */
     .admin-interface .aligned.collapsed .form-row {
@@ -189,11 +194,6 @@
 
     .admin-interface .aligned .form-row .help {
         margin-left: 0;
-    }
-
-    .admin-interface .aligned .form-row .checkbox-row label {
-        margin: 10px 0 0 0;
-        padding: 0;
     }
 
     .admin-interface .aligned .form-row input[type="file"],
