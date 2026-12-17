@@ -204,6 +204,18 @@ class AdminInterfaceTemplateTagsTestCase(TestCase):
         self.assertEqual(context["title"], "Shape filter")
         self.assertEqual(context["selected_value"], "Pointy")
 
+    def test_filter_removal_preserves_filters_with_shared_prefix(self):
+        changelist = self._get_changelist_mock({"size": "small", "size_unit": "cm"})
+        list_filter = Mock()
+        list_filter.choices.return_value = [{"display": "Small", "selected": True}]
+        list_filter.expected_parameters.return_value = ("size",)
+
+        context = templatetags.admin_interface_filter_removal_link(
+            changelist, list_filter
+        )
+
+        self.assertEqual(context["removal_link"], "?size_unit=cm")
+
     def test_filter_removal_link_no_display(self):
         params = {"shape": "pointy", "size": "small"}
         changelist = self._get_changelist_mock(params)
