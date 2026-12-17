@@ -128,7 +128,8 @@ def admin_interface_filter_removal_link(changelist, list_filter):
     except (IndexError, KeyError):
         value = "..."
 
-    removal_link = changelist.get_query_string(remove=list_filter.expected_parameters())
+    params = {key: None for key in list_filter.expected_parameters()}
+    removal_link = changelist.get_query_string(new_params=params)
 
     return {
         "cl": changelist,
