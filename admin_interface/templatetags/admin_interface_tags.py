@@ -128,7 +128,7 @@ def admin_interface_filter_removal_link(changelist, list_filter):
     except (IndexError, KeyError):
         value = "..."
 
-    params = {key: None for key in list_filter.expected_parameters()}
+    params = dict.fromkeys(list_filter.expected_parameters())
     removal_link = changelist.get_query_string(new_params=params)
 
     return {
